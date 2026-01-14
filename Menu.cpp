@@ -17,6 +17,10 @@ void dessinerLigne(int largeur, char gauche, char milieu, char droite)
     cout << droite << endl;
 }
 
+void effacerConsole(){      //effacer la console
+        system("clear");
+}
+
 int  choix()
 {
     vector<string> options = {" 1.Ajouter un Employe ", " 2.Afficher la liste ", " 3.Rechercher un Employe ", " 4. Quitter "};
@@ -67,7 +71,7 @@ bool traiter_choix(Liste_Employe &ls, int chx)
 switch (menu_)
     {
         //case   MENU: choix();     break;
-        case     UN: ls.ajouter_employe();     break;
+        case     UN: ls.ajouter_employe();  effacerConsole();    break;
         case   DEUX: ls.afficher_employe();    break;
         case  TROIS: ls.rechercher_employe();  break;
         case QUATRE: fini = true;              break;

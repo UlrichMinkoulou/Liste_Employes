@@ -4,6 +4,7 @@
 #include <list>
 #include <algorithm>
 #include <iomanip>
+#include <cstdlib>
 #include <vector>
 #include <limits>
 #include "ListeEmploye.h"
@@ -26,12 +27,15 @@ Liste_Employe::Liste_Employe() : m_listEmploye()
 
 }
 
+
+
 void dessinerSeparateur(const vector<int>& largeur)
 {
     cout << " +";
     for(int l : largeur)
     {
         for(int i = 0; i < l + 2; ++i) cout <<"-";
+
         cout <<"+";
     }
     cout << endl;
@@ -57,20 +61,51 @@ void Liste_Employe::ajouter_employe()
          cin >> prenom;
         transform(prenom.begin(), prenom.end(), prenom.begin(), Convertir());
         
-        cout << "Entrez votre Age (18 - 85) : ";
-        while(!(cin >> age) || (18 <= age || age <= 70)) //On verifi si c'est un entier
+        bool etat = false;
+        while(etat == false)
         {
             cout << "Entrez votre Age (18 - 85) : ";
-            cin.clear(); //suppresion de l'erreur
-            cin.ignore(std::numeric_limits<streamsize>::max(), '\n');
-        }
+             cin >> age;
+            
+             if(cin.fail())
+            {
+                cout << "Erreur : ce n'est pas un entier !" <<endl;
+                cin.clear(); //suppresion l'etat de l'erreur
+                cin.ignore(std::numeric_limits<streamsize>::max(), '\n');
+                continue;
+            }
 
-        cout << "Entrez le Salaire($) (1000 - 15000) : ";
-        while(!(cin >> salaire) && (1000 <= salaire  || salaire <= 15000)) //On verifi si c'est un entier
-        {
-            cout << "Entrez votre Age (18 - 85) : ";
-            cin.clear(); //suppresion de l'erreur
-            cin.ignore(std::numeric_limits<streamsize>::max(), '\n');
+            if(age <= 18 || age >= 70) 
+            {
+                cout << "Erreur: Le choix daoit etre entre 18 - 70"<<endl;
+                continue;
+            }
+
+
+            etat = true;
+          }
+
+          while(etat == true)
+            {
+            cout << "Entrez le Salaire($) (1000 - 15000) : ";
+             cin >> salaire;
+
+            if(cin.fail())
+            {
+                cout<< "Erreur: Le choix doit etre entre ($) 1000 - 15000" <<endl;
+                cin.clear();
+                cin.ignore(numeric_limits<streamsize>::max(), '\n');
+                continue;
+            }
+
+            if(salaire  <= 1000 || salaire >= 15000)
+            {
+                cout << "Erreur: le choix doit etre entre 1000 - 15000"<<endl;
+                continue;
+            }
+
+            etat = false;
+
         }  
 
         Employe e(nom, prenom, age, salaire);
@@ -92,7 +127,7 @@ void Liste_Employe::afficher_employe()const
 {
     cout << endl << endl;
     cout << "\n\t    ---- 2. LISTE EMPLOYES ----\n\n";
-    vector<int> largeurs = {15, 15, 5, 10};
+    vector<int> largeurs = {25, 25, 10, 25};
     vector<string> entetes = {"Nom", "Prenom", "AGE", "SALAIRE ($)"};
 
     dessinerSeparateur(largeurs); //Afficher l'en-tete
@@ -107,10 +142,10 @@ void Liste_Employe::afficher_employe()const
 
     for(auto it = m_listEmploye.begin(); it != m_listEmploye.end(); ++it)
         {
-        cout << "  | " << left << setw(largeurs[0]) << it->getNom()
+        cout << " | " << left << setw(largeurs[0]) << it->getNom()
              << " | " << left << setw(largeurs[1]) << it->getPrenom()
-             << " | " << right << setw(largeurs[2]) << it->getAge()
-             << " | " << right << setw(largeurs[3]) << fixed << setprecision(2) << it->getSalaire()
+             << " | " << left << setw(largeurs[2]) << it->getAge()
+             << " | " << left << setw(largeurs[3]) << fixed << setprecision(2) << it->getSalaire()
              << " |" << endl;
         }
     dessinerSeparateur(largeurs);
